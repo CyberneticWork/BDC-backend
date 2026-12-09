@@ -10,6 +10,7 @@ $configured = array_values(array_filter(array_map(
 $defaultOrigins = [
     'https://bdchrnew.cyberneticde.site',
     'https://apibdchrnew.cyberneticde.site',
+    'https://apibdchr.insourceit.cc',
     'http://localhost:5173',
     'http://localhost:3000',
     'http://127.0.0.1:5173',

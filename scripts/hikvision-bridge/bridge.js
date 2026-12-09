@@ -135,8 +135,9 @@ const HR_APIS = {
   'apiurbanhr.cyberneticde.site': 'https://apiurbanhr.cyberneticde.site',
   'sunfohr.cyberneticde.site': 'https://apisunfohr.cyberneticde.site',
   'apisunfohr.cyberneticde.site': 'https://apisunfohr.cyberneticde.site',
-  'bdchrnew.cyberneticde.site': 'https://apibdchrnew.cyberneticde.site',
-  'apibdchrnew.cyberneticde.site': 'https://apibdchrnew.cyberneticde.site',
+  'bdchrnew.cyberneticde.site': 'https://apibdchr.insourceit.cc',
+  'apibdchrnew.cyberneticde.site': 'https://apibdchr.insourceit.cc',
+  'apibdchr.insourceit.cc': 'https://apibdchr.insourceit.cc',
   'hilburn.cyberneticde.site': 'https://apihilburn.cyberneticde.site',
   'apihilburn.cyberneticde.site': 'https://apihilburn.cyberneticde.site',
 };
@@ -183,11 +184,11 @@ function usesIndexPhp(urlStr) {
 
 function isCyberneticHost(urlStr) {
   try {
-    return new URL(String(urlStr).includes('://') ? urlStr : `https://${urlStr}`)
-      .hostname.toLowerCase()
-      .endsWith('cyberneticde.site');
+    const host = new URL(String(urlStr).includes('://') ? urlStr : `https://${urlStr}`)
+      .hostname.toLowerCase();
+    return host.endsWith('cyberneticde.site') || host.endsWith('insourceit.cc');
   } catch {
-    return /cyberneticde\.site/i.test(String(urlStr || ''));
+    return /cyberneticde\.site|insourceit\.cc/i.test(String(urlStr || ''));
   }
 }
 
