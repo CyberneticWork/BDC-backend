@@ -266,7 +266,10 @@ class TimeCardController extends Controller
         [$roster, $shift] = $this->resolveRosterAndShift($employee, $request->date);
 
         if (!$roster) {
-            return response()->json(['message' => 'No roster assigned for this employee on this date'], 422);
+            return response()->json([
+                'message' => 'No roster assigned for this employee on this date',
+                'unrostered' => true,
+            ], 422);
         }
 
         if (!$shift) {
@@ -1629,7 +1632,10 @@ class TimeCardController extends Controller
         [$roster, $shift] = $this->resolveRosterAndShift($employee, $request->date);
 
         if (!$roster) {
-            return response()->json(['message' => 'No roster assigned for this employee on this date'], 422);
+            return response()->json([
+                'message' => 'No roster assigned for this employee on this date',
+                'unrostered' => true,
+            ], 422);
         }
 
         if (!$shift) {
