@@ -27,6 +27,9 @@ return [
     /*
     | AcsEvent query combinations used by Sync (Solar DS-K1T320 working set)
     */
+    // Safety cap for one device read. Hitting it while the device still says MORE fails the sync.
+    'acs_safety_pages' => (int) env('HIKVISION_ACS_SAFETY_PAGES', 300),
+
     'acs_event_queries' => [
         ['major' => 5, 'minor' => 38],
         ['major' => 5, 'minor' => 1],
