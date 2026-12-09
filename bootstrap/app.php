@@ -36,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SecureApiResponse::class,
             \App\Http\Middleware\SecurityHeaders::class,
             \App\Http\Middleware\RequireApiAuth::class,
+            \App\Http\Middleware\EnforceSensitiveAcl::class,
         ]);
         $middleware->api(append: [
             \App\Http\Middleware\LogUserActivity::class,

@@ -5,11 +5,14 @@ namespace Tests\Feature;
 use App\Http\Controllers\OffDayHolidayManagementController;
 use App\Models\company;
 use App\Models\employee;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Tests\TestCase;
 
 class OffDayProcessingTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_off_day_management_page_and_processing_on_off_behavior(): void
     {
         $hasColumn = \Illuminate\Support\Facades\Schema::hasColumn('compensation', 'off_day_processing');
